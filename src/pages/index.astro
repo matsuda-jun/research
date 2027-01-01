@@ -1,20 +1,9 @@
 
 ---
-import { getCollection, getEntry, render } from 'astro:content';
-
-const profile = await getEntry('profile', 'profile');
-const articles = await getCollection('research');
-
-const sortedArticles = articles.sort((a, b) => {
-  const dateA = a.data.pubDate?.getTime() ?? 0;
-  const dateB = b.data.pubDate?.getTime() ?? 0;
-  return dateB - dateA;
-});
-
-const { Content } = await render(profile);
 const base = import.meta.env.BASE_URL;
 ---
 
+<!doctype html>
 <html lang="ja">
   <head>
     <meta charset="UTF-8" />
@@ -27,76 +16,41 @@ const base = import.meta.env.BASE_URL;
   </head>
 
   <body>
-    <header class="site-header">
-      <a class="brand" href={base}>JUN MATSUDA</a>
+    <header>
+      <a class="site-name" href={base}>JUN MATSUDA</a>
       <nav>
-        <a href="#profile">PROFILE</a>
-        <a href="#research">RESEARCH</a>
-        <a href="#publications">PUBLICATIONS</a>
+        <a href={`${base}profile/`}>PROFILE</a>
+        <a href={`${base}research/`}>RESEARCH</a>
+        <a href={`${base}publications/`}>PUBLICATIONS</a>
       </nav>
     </header>
 
     <main>
-      <section class="hero">
-        <p class="eyebrow">RESEARCH PORTFOLIO</p>
+      <section class="intro">
+        <p class="eyebrow">RESEARCH ACTIVITIES</p>
         <h1>松田 純</h1>
         <p class="english-name">Jun Matsuda</p>
-        <p class="hero-description">
-          人間はいかに世界を理解可能な形にしてきたのか。
-        </p>
-        <div class="hero-line"></div>
-        <p class="hero-caption">Research Activities</p>
       </section>
 
-      <section class="profile-section" id="profile">
-        <div class="section-label">
-          <span>01</span>
+      <nav class="main-links" aria-label="メインメニュー">
+        <a href={`${base}profile/`}>
           <span>PROFILE</span>
-        </div>
-        <div class="profile-content">
-          <Content />
-        </div>
-      </section>
-
-      <section class="articles-section" id="research">
-        <div class="section-label">
-          <span>02</span>
-          <span>RESEARCH ARTICLES</span>
-        </div>
-
-        <h2>研究記事</h2>
-
-        {sortedArticles.length > 0 ? (
-          <ul class="article-list">
-            {sortedArticles.map((article) => (
-              <li>
-                <a href={`${base}research/${article.id}/`}>
-                  <span class="article-title">
-                    {article.data.title ?? article.id}
-                  </span>
-                  <span class="article-arrow">↗</span>
-                </a>
-                {article.data.pubDate && (
-                  <time>
-                    {article.data.pubDate.toISOString().slice(0, 10)}
-                  </time>
-                )}
-                {article.data.description && (
-                  <p>{article.data.description}</p>
-                )}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p class="empty-message">研究記事は準備中です。</p>
-        )}
-      </section>
+          <span>→</span>
+        </a>
+        <a href={`${base}research/`}>
+          <span>RESEARCH</span>
+          <span>→</span>
+        </a>
+        <a href={`${base}publications/`}>
+          <span>PUBLICATIONS</span>
+          <span>→</span>
+        </a>
+      </nav>
     </main>
 
     <footer>
-      <p class="footer-name">Jun Matsuda</p>
-      <p>Research Activities</p>
-      <p class="copyright">© Jun Matsuda</p>
+      <p>Jun Matsuda</p>
+      <p>© Jun Matsuda</p>
     </footer>
   </body>
 </html>
@@ -106,16 +60,12 @@ const base = import.meta.env.BASE_URL;
     box-sizing: border-box;
   }
 
-  html {
-    scroll-behavior: smooth;
-  }
-
   body {
     margin: 0;
     background: #fafaf8;
     color: #303b48;
     font-family: "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
-    line-height: 1.9;
+    line-height: 1.8;
   }
 
   a {
@@ -123,35 +73,31 @@ const base = import.meta.env.BASE_URL;
     text-decoration: none;
   }
 
-  .site-header {
+  header {
     max-width: 1120px;
     margin: 0 auto;
     padding: 28px 32px;
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
     border-bottom: 1px solid #e5e6e4;
   }
 
-  .brand {
+  .site-name {
     font-size: 0.9rem;
     font-weight: 700;
     letter-spacing: 0.16em;
   }
 
-  nav {
+  header nav {
     display: flex;
     gap: 28px;
   }
 
-  nav a {
+  header nav a {
     color: #777f88;
     font-size: 0.72rem;
     letter-spacing: 0.12em;
-  }
-
-  nav a:hover {
-    color: #26384b;
   }
 
   main {
@@ -160,8 +106,8 @@ const base = import.meta.env.BASE_URL;
     padding: 0 32px;
   }
 
-  .hero {
-    padding: 120px 0 100px;
+  .intro {
+    padding: 120px 0 90px;
     border-bottom: 1px solid #e5e6e4;
   }
 
@@ -171,7 +117,7 @@ const base = import.meta.env.BASE_URL;
     letter-spacing: 0.2em;
   }
 
-  .hero h1 {
+  h1 {
     margin: 28px 0 0;
     color: #26384b;
     font-size: clamp(2.8rem, 7vw, 5rem);
@@ -186,149 +132,42 @@ const base = import.meta.env.BASE_URL;
     letter-spacing: 0.18em;
   }
 
-  .hero-description {
-    margin-top: 55px;
-    font-size: clamp(1rem, 2.5vw, 1.3rem);
-    letter-spacing: 0.04em;
+  .main-links {
+    padding: 35px 0 80px;
   }
 
-  .hero-line {
-    width: 48px;
-    height: 1px;
-    margin-top: 36px;
-    background: #9aa6b1;
-  }
-
-  .hero-caption {
-    color: #8793a0;
-    font-size: 0.75rem;
-    letter-spacing: 0.16em;
-  }
-
-  .profile-section,
-  .articles-section {
-    padding: 76px 0;
-    border-bottom: 1px solid #e5e6e4;
-  }
-
-  .section-label {
-    display: flex;
-    gap: 18px;
-    margin-bottom: 42px;
-    color: #89939d;
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
-  }
-
-  .section-label span:first-child {
-    color: #26384b;
-  }
-
-  .profile-content {
-    color: #414b55;
-    line-height: 2.1;
-  }
-
-  .profile-content h1 {
-    font-size: 1.8rem;
-  }
-
-  .profile-content h2 {
-    margin-top: 54px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid #e5e6e4;
-    color: #26384b;
-    font-size: 1.35rem;
-    font-weight: 500;
-  }
-
-  .profile-content h3 {
-    margin-top: 36px;
-    color: #34475a;
-    font-size: 1.08rem;
-  }
-
-  .profile-content a {
-    color: #607b91;
-    overflow-wrap: anywhere;
-  }
-
-  .profile-content li {
-    margin-bottom: 8px;
-  }
-
-  .articles-section h2 {
-    margin-bottom: 32px;
-    font-size: 1.5rem;
-    font-weight: 500;
-  }
-
-  .article-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .article-list li {
-    padding: 22px 0;
-    border-bottom: 1px solid #e5e6e4;
-  }
-
-  .article-list li > a {
+  .main-links a {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 16px;
-    font-size: 1.05rem;
-  }
-
-  .article-title {
-    font-weight: 500;
-  }
-
-  .article-arrow {
-    color: #8793a0;
-  }
-
-  .article-list time {
-    color: #89939d;
-    font-size: 0.8rem;
-  }
-
-  .article-list li p,
-  .empty-message {
-    color: #77818a;
+    padding: 24px 4px;
+    border-bottom: 1px solid #e5e6e4;
     font-size: 0.9rem;
+    letter-spacing: 0.12em;
+  }
+
+  .main-links a:hover {
+    color: #8793a0;
   }
 
   footer {
     max-width: 960px;
     margin: 0 auto;
-    padding: 45px 32px;
+    padding: 35px 32px;
+    border-top: 1px solid #e5e6e4;
     color: #89939d;
     font-size: 0.8rem;
   }
 
-  .footer-name {
-    color: #34475a;
-    font-size: 1rem;
-    letter-spacing: 0.12em;
-  }
-
-  .copyright {
-    margin-top: 28px;
-    font-size: 0.75rem;
-  }
-
   @media (max-width: 640px) {
-    .site-header {
+    header {
       padding: 22px 20px;
       align-items: flex-start;
       flex-direction: column;
       gap: 16px;
     }
 
-    nav {
+    header nav {
       flex-wrap: wrap;
       gap: 18px;
     }
@@ -337,17 +176,12 @@ const base = import.meta.env.BASE_URL;
       padding: 0 20px;
     }
 
-    .hero {
+    .intro {
       padding: 85px 0 70px;
     }
 
-    .profile-section,
-    .articles-section {
-      padding: 55px 0;
-    }
-
     footer {
-      padding: 35px 20px;
+      padding: 30px 20px;
     }
   }
 </style>
