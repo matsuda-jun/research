@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import ResearchLayout from '../../layouts/ResearchLayout.astro';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('contents');
+
+  const tags = [
+    ...new Set(
+      articles.flatMap((article) => article.data.tags ?? [])
+    ),
+  ];
+
+  return tags.map((tag) => ({
+    params: { tag },
+    props: {
+      tag,
+      articles: articles.filter((article) =>
+        (article.data.tags ?? []).includes(tag)
+      ),
+    },
+  }));
+}
+
+const { tag, articles } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<ResearchLayout
+  title={`タグ：${tag}`}
+  description={`${tag}タグの記事一覧`}
+>
+  <ul class="article-list">
+    {articles.map((article) => (
+      <li>
+        <a href={`${base}${article.id}/`}>
+          {article.data.title ?? article.id}
+        </a>
+      </li>
+    ))}
+  </ul>
+</ResearchLayout>
+
+<style>
+  .article-list {
+    padding-left: 1.2em;
+  }
+
+  .article-list li {
+    margin-bottom: 16px;
+  }
+
+  .article-list a {
+    color: #46576a;
+    text-decoration: none;
+  }
+
+  .article-list a:hover {
+    text-decoration: underline;
+  }
+</style>
