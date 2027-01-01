@@ -1,39 +1,59 @@
-
 ---
-const title = '松田 純 | Jun Matsuda';
+import { getCollection } from 'astro:content';
+
+const articles = await getCollection('research');
+const sortedArticles = articles.sort(
+  (a, b) =>
+    new Date(b.data.pubDate ?? 0).getTime() -
+    new Date(a.data.pubDate ?? 0).getTime()
+);
 ---
 
-<!DOCTYPE html>
 <html lang="ja">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="松田 純の研究活動。研究、資料、記録、考察を整理するためのウェブサイトです。"
-    />
-    <title>{title}</title>
+    <title>松田 純 | Jun Matsuda</title>
+    <meta name="description" content="松田純の研究活動" />
   </head>
-  <body>
-    <main>
-      <header>
-        <h1>{title}</h1>
-        <p class="subtitle">研究活動</p>
-      </header>
 
+  <body>
+    <header>
+      <h1>松田 純 | Jun Matsuda</h1>
+      <p>研究活動</p>
+    </header>
+
+    <main>
       <section>
         <h2>Research</h2>
-        <p>人間はいかに世界を理解可能な形にしてきたのか。</p>
         <p>
-          研究、資料、記録、考察を整理し、
-          その過程を記録するためのウェブサイトです。
+          人間はいかに世界を理解可能な形にしてきたのか。
         </p>
       </section>
 
-      <footer>
-        © Jun Matsuda
-      </footer>
+      <section>
+        <h2>研究記事</h2>
+
+        <ul>
+          {sortedArticles.map((article) => (
+            <li>
+              <a href={`/research/research/${article.id}/`}>
+                {article.data.title ?? article.id}
+              </a>
+              {article.data.pubDate && (
+                <time>
+                  {article.data.pubDate.toISOString().slice(0, 10)}
+                </time>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
+
+    <footer>
+      <p>© Jun Matsuda</p>
+    </footer>
   </body>
 </html>
 
@@ -46,58 +66,74 @@ const title = '松田 純 | Jun Matsuda';
     margin: 0;
     background: #faf9f6;
     color: #333;
-    font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+    font-family: sans-serif;
     line-height: 1.9;
   }
 
-  main {
-    max-width: 900px;
+  header,
+  main,
+  footer {
+    max-width: 860px;
     margin: 0 auto;
-    padding: 100px 28px;
+    padding: 32px 24px;
   }
 
   header {
-    margin-bottom: 100px;
+    border-bottom: 1px solid #e5e2dc;
   }
 
-  h1 {
+  header h1 {
     margin: 0;
-    font-size: 2rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
+    font-size: 1.5rem;
+    font-weight: 600;
   }
 
-  .subtitle {
-    color: #888;
-    font-size: 0.9rem;
-    letter-spacing: 0.12em;
+  header p {
+    margin: 4px 0 0;
+    color: #777;
+  }
+
+  main {
+    min-height: 65vh;
+    padding-top: 56px;
+    padding-bottom: 80px;
+  }
+
+  section {
+    margin-bottom: 56px;
   }
 
   h2 {
-    margin-bottom: 20px;
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     font-weight: 500;
   }
 
-  section p {
-    color: #666;
+  ul {
+    padding-left: 1.2rem;
+  }
+
+  li {
+    margin-bottom: 12px;
+  }
+
+  a {
+    color: #333;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  time {
+    display: block;
+    color: #888;
+    font-size: 0.85rem;
   }
 
   footer {
-    margin-top: 100px;
-    padding-top: 20px;
     border-top: 1px solid #e5e2dc;
-    color: #999;
-    font-size: 0.8rem;
-  }
-
-  @media (max-width: 600px) {
-    main {
-      padding: 65px 22px;
-    }
-
-    header {
-      margin-bottom: 70px;
-    }
+    color: #888;
+    font-size: 0.85rem;
   }
 </style>
