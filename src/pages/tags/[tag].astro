@@ -1,3 +1,4 @@
+
 ---
 import { getCollection } from 'astro:content';
 import ResearchLayout from '../../layouts/ResearchLayout.astro';
@@ -23,7 +24,10 @@ export async function getStaticPaths() {
 }
 
 const { tag, articles } = Astro.props;
-const base = import.meta.env.BASE_URL;
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
 ---
 
 <ResearchLayout
