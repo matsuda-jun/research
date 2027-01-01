@@ -1,58 +1,248 @@
----
-import { getCollection } from 'astro:content';
 
-const articles = await getCollection('research');
-const sortedArticles = articles.sort(
-  (a, b) =>
-    new Date(b.data.pubDate ?? 0).getTime() -
-    new Date(a.data.pubDate ?? 0).getTime()
-);
+---
+const title = '松田 純 | Jun Matsuda';
 ---
 
 <html lang="ja">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>松田 純 | Jun Matsuda</title>
-    <meta name="description" content="松田純の研究活動" />
+    <title>{title} | 研究活動ポートフォリオ</title>
+    <meta
+      name="description"
+      content="松田純の研究活動ポートフォリオ。これまでの学術実績と現在の研究活動を紹介します。"
+    />
   </head>
 
   <body>
     <header>
+      <p class="site-title">研究活動ポートフォリオ</p>
       <h1>松田 純 | Jun Matsuda</h1>
-      <p>研究活動</p>
+      <p class="affiliation">放送大学 大学院文化科学研究科 修士選科生</p>
+      <p class="location">（大阪教育大学内 大阪学習センター所在）</p>
+
+      <div class="researcher-info">
+        <p>研究者情報：</p>
+        <p>
+          researchmap:
+          <a href="https://researchmap.jp/jun-matsuda" target="_blank" rel="noopener noreferrer">
+            https://researchmap.jp/jun-matsuda
+          </a>
+        </p>
+        <p>
+          ORCID:
+          <a href="https://orcid.org/0009-0009-9920-2027" target="_blank" rel="noopener noreferrer">
+            https://orcid.org/0009-0009-9920-2027
+          </a>
+        </p>
+      </div>
     </header>
 
     <main>
       <section>
-        <h2>Research</h2>
+        <h2>研究活動について</h2>
+
         <p>
+          自然科学・医学分野での研究経験を経て、現在は人文科学の領域で研究活動を行っています。
+        </p>
+
+        <p class="central-question">
           人間はいかに世界を理解可能な形にしてきたのか。
+        </p>
+
+        <p>
+          この問いを軸に、人間が世界を区分し、分類し、概念化し、体系として扱ってきた過程を考察しています。
         </p>
       </section>
 
       <section>
-        <h2>研究記事</h2>
+        <h2>学術実績：自然科学・医学分野</h2>
+
+        <article>
+          <h3>マウス嚢胞腎の病態に対する外因性蛋白質濃度の影響</h3>
+          <p><em>Experimental Animals</em>, 14, 59, 1998.</p>
+          <p>
+            <a href="https://doi.org/10.1538/expanim1992.14.59" target="_blank" rel="noopener noreferrer">
+              https://doi.org/10.1538/expanim1992.14.59
+            </a>
+          </p>
+          <p class="authors">
+            （<strong>松田 純</strong>, 笠原 正男, 小木曽 昇, 山口 太美雄, 日下 雅友, 長尾 静子, 高橋 久英）
+          </p>
+        </article>
+
+        <article>
+          <h3>Effect of probucol in a murine model of slowly progressive polycystic kidney disease.</h3>
+          <p>
+            <em>American Journal of Kidney Diseases (AJKD)</em>,
+            Volume 35, Issue 2, p221-226, February 2000.
+          </p>
+          <p>
+            <a href="https://doi.org/10.1016/S0272-6386(00)70330-1" target="_blank" rel="noopener noreferrer">
+              https://doi.org/10.1016/S0272-6386(00)70330-1
+            </a>
+          </p>
+          <p class="authors">
+            (Shizuko Nagao, PhD ∙ Tamio Yamaguchi, PhD ∙ Masao Kasahara, MD, PhD ∙
+            Masatomo Kusaka, BSc ∙ <strong>Jun Matsuda</strong>, BSc ∙ Noboru Ogiso, BSc ∙
+            Hisahide Takahashi, PhD ∙ Jared J. Grantham, MD)
+          </p>
+        </article>
+
+        <article>
+          <h3>
+            Closely Linked Polymorphic Markers for Determining the Autosomal Dominant Allele (Cy) in Rat Polycystic Kidney Disease.
+          </h3>
+          <p><em>Biochemical Genetics</em>, 37, 227–235, 1999.</p>
+          <p>
+            <a href="https://doi.org/10.1023/A:1018742807031" target="_blank" rel="noopener noreferrer">
+              https://doi.org/10.1023/A:1018742807031
+            </a>
+          </p>
+          <p class="authors">
+            (Shizuko Nagao, Toshikazu Ushijima, Masao Kasahara, Tamio Yamaguchi,
+            Masatomo Kusaka, <strong>Jun Matsuda</strong>, Minako Nagao & Hisahide Takahashi)
+          </p>
+        </article>
+
+        <article>
+          <h3>多発性嚢胞腎ラットにおける細胞増殖の検討</h3>
+          <p><em>Experimental Animals</em>, 14, 60, 1998.</p>
+          <p>
+            <a href="https://doi.org/10.1538/expanim1992.14.60" target="_blank" rel="noopener noreferrer">
+              https://doi.org/10.1538/expanim1992.14.60
+            </a>
+          </p>
+          <p class="authors">
+            （長尾 静子, 笠原 正男, 日下 雅友, 山口 太美雄, <strong>松田 純</strong>, 小木曽 昇, 高橋 久英）
+          </p>
+        </article>
+      </section>
+
+      <section>
+        <h2>現在の各研究内容</h2>
+
+        <article>
+          <h3>外周率「3」に基づく正六角形格子モデル</h3>
+          <p>
+            真円の内包による「4.5%の構造的ゆらぎ」の導入と非線形システムのロバスト設計
+          </p>
+          <p>非線形環境を扱うための線形的モデル化手法の研究。</p>
+          <p><strong>ステータス：</strong>Jxiv投稿済み・V2執筆中</p>
+          <p>
+            DOI:
+            <a href="https://doi.org/10.51094/jxiv.4102" target="_blank" rel="noopener noreferrer">
+              https://doi.org/10.51094/jxiv.4102
+            </a>
+          </p>
+        </article>
+
+        <article>
+          <h3>明治期医学翻訳における概念的乖離の再構成</h3>
+          <p>胚葉分化と空間的視座を通じた中国古典医学的臓腑概念の再解釈</p>
+          <p><strong>ステータス：</strong>Jxiv投稿済み</p>
+          <p>
+            DOI:
+            <a href="https://doi.org/10.51094/jxiv.4690" target="_blank" rel="noopener noreferrer">
+              https://doi.org/10.51094/jxiv.4690
+            </a>
+          </p>
+        </article>
+
+        <article>
+          <h3>天体観測の簡素化としての太歳思想形成過程</h3>
+          <p>天体観測データを政治思想へ変換する太歳概念の構造解析</p>
+        </article>
+
+        <article>
+          <h3>仮想天体システム論</h3>
+          <p>
+            古代の天体観測事実と理論的モデルの乖離、その調整プロセス分析。仮想システムが実社会に及ぼした影響。
+          </p>
+        </article>
+
+        <article>
+          <h3>『黄帝内経』における「貴賤」概念の構造解析</h3>
+          <p>
+            「貴賤」の一語に着目し、その多義的な用例から、『黄帝内経』における古典医学が持つ統合的な記述システムを構造的に解析する。
+          </p>
+          <p><strong>ステータス：</strong>論文ドラフト（JXIV投稿準備・推敲中）</p>
+        </article>
+
+        <article>
+          <h3>古代思想の「意」の定義</h3>
+          <p>古代思想における意の構成を身体信号の識別と統合プロセスとして解析。</p>
+        </article>
+      </section>
+
+      <section>
+        <h2>現在の研究テーマ</h2>
+
+        <h3>主題：人間はいかに世界を理解可能な形にしてきたのか</h3>
+
+        <h3>研究領域：古代思想理論のシステム構造解析</h3>
+
+        <p>
+          人間が複雑な世界をどのように整理し、理解し、扱える形にしてきたのかを研究しています。
+          区分・分類・概念・単位・モデルなど、人間が世界を捉えるためにつくってきた認識上の枠組みに着目しています。
+        </p>
+
+        <h3>説明</h3>
+
+        <p>
+          人間は、複雑で連続的に変化する現象に対して、区分・分類・概念・単位・モデルをつくり、それらを通して世界を理解し、扱ってきました。
+        </p>
+
+        <p>
+          私は、「人間が世界とどのように対峙し、そのためにどのような認識上の枠組みを構築してきたのか」を研究しています。
+        </p>
+
+        <p>
+          過去のさまざまな知識や記録を読み、その中で人間が世界をどのように理解しようとしていたのかを考察しています。
+        </p>
+
+        <p>
+          また、異なる文化や時代の知識が接触したとき、同じ対象が異なる概念や分類によって捉えられ、それがどのように変化していくのかにも関心を持っています。
+        </p>
+
+        <p>
+          私の関心は、過去の知識を現代の基準から「正しい／間違っている」と判定することではありません。
+        </p>
+
+        <p>
+          むしろ、現在の私たちが当然のものとして用いている概念・単位・分類・モデルもまた、人間が世界に対峙するために構築してきたものではないかという問いにあります。
+        </p>
+
+        <h3>研究で見ていること</h3>
 
         <ul>
-          {sortedArticles.map((article) => (
-            <li>
-              <a href={`/research/research/${article.id}/`}>
-                {article.data.title ?? article.id}
-              </a>
-              {article.data.pubDate && (
-                <time>
-                  {article.data.pubDate.toISOString().slice(0, 10)}
-                </time>
-              )}
-            </li>
-          ))}
+          <li>人間が世界をどのように区分してきたのか</li>
+          <li>どのような分類や概念をつくってきたのか</li>
+          <li>複雑な現象をどのように整理し、扱える形にしてきたのか</li>
+          <li>異なる文化や時代で、同じ対象がどのように異なって捉えられてきたのか</li>
+          <li>ある時代につくられた枠組みが、どのように後の時代へ受け継がれてきたのか</li>
+          <li>現在、当然だと思っている概念や単位を、人間が構築した枠組みとして捉え直せるか</li>
         </ul>
+
+        <p>
+          過去から現在までを連続した時間軸として捉え、人間が世界をどのように認識し、記述し、区分し、扱える形へ変換してきたのかを考えています。
+        </p>
       </section>
     </main>
 
     <footer>
-      <p>© Jun Matsuda</p>
+      <p>© 2026 松田 純 | Jun Matsuda 研究ポートフォリオ</p>
+
+      <p class="disclaimer">
+        <strong>Disclaimer:</strong>
+        本ウェブサイトの掲載内容は個人の研究活動に関する報告であり、
+        所属する放送大学の公式な見解や公認を示すものではありません。
+      </p>
+
+      <p>
+        <strong>Contact:</strong>
+        問い合わせは、大学提供のメールアドレスまでお願いいたします。
+      </p>
     </footer>
   </body>
 </html>
@@ -82,58 +272,108 @@ const sortedArticles = articles.sort(
     border-bottom: 1px solid #e5e2dc;
   }
 
+  .site-title {
+    color: #777;
+    margin: 0 0 12px;
+  }
+
   header h1 {
     margin: 0;
-    font-size: 1.5rem;
+    font-size: 1.6rem;
     font-weight: 600;
   }
 
-  header p {
-    margin: 4px 0 0;
+  .affiliation {
+    margin: 12px 0 0;
+  }
+
+  .location {
+    margin: 0;
     color: #777;
+    font-size: 0.9rem;
+  }
+
+  .researcher-info {
+    margin-top: 28px;
+    font-size: 0.9rem;
+  }
+
+  .researcher-info p {
+    margin: 4px 0;
   }
 
   main {
-    min-height: 65vh;
     padding-top: 56px;
     padding-bottom: 80px;
   }
 
   section {
-    margin-bottom: 56px;
+    margin-bottom: 64px;
   }
 
   h2 {
-    font-size: 1.2rem;
-    font-weight: 500;
+    font-size: 1.3rem;
+    font-weight: 600;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e5e2dc;
+    margin-bottom: 28px;
+  }
+
+  h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-top: 32px;
+    margin-bottom: 10px;
+  }
+
+  article {
+    margin-bottom: 36px;
+  }
+
+  article h3 {
+    margin-top: 0;
+  }
+
+  p {
+    margin: 12px 0;
+  }
+
+  .central-question {
+    margin: 28px 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .authors {
+    color: #666;
+    font-size: 0.9rem;
   }
 
   ul {
-    padding-left: 1.2rem;
+    padding-left: 1.4rem;
   }
 
   li {
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
 
   a {
-    color: #333;
+    color: #456b82;
     text-decoration: none;
+    overflow-wrap: anywhere;
   }
 
   a:hover {
     text-decoration: underline;
   }
 
-  time {
-    display: block;
-    color: #888;
+  footer {
+    border-top: 1px solid #e5e2dc;
+    color: #777;
     font-size: 0.85rem;
   }
 
-  footer {
-    border-top: 1px solid #e5e2dc;
-    color: #888;
-    font-size: 0.85rem;
+  .disclaimer {
+    margin-top: 24px;
   }
 </style>
